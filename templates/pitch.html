@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sales Pitch Generator | MarketAI</title>
+
+<!-- UI Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+
+<!-- Professional Output Font -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-color: #050507;
+  --primary: #5c67f2;
+  --primary-hover: #4a54c9;
+  --text-main: #ffffff;
+  --text-muted: #8b8b99;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ========== GLOBAL ========== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(124, 58, 237, 0.25), transparent 50%),
+    radial-gradient(circle at 80% 0%, rgba(92, 103, 242, 0.18), transparent 55%),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size: auto, auto, 45px 45px, 45px 45px;
+  background-attachment: fixed;
+}
+
+/* ========== NAVBAR ========== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+
+  background: rgba(16, 16, 20, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+}
+
+.logo-icon {
+  background: var(--primary);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: white;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+  text-align: center;
+  margin-top: 60px;
+  margin-bottom: 70px;
+}
+
+.hero-top,
+.hero-bottom {
+  font-weight: 900;
+  font-size: clamp(34px, 6vw, 64px);
+  margin: 0;
+  letter-spacing: -1.5px;
+}
+
+.hero-middle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(36px, 6vw, 72px);
+  margin: 0;
+  background: linear-gradient(90deg, #a78bfa, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px 80px;
+}
+
+/* ========== GLASS CARD ========== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 45px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 520px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(92, 103, 242, 0.1);
+
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(92, 103, 242, 0.2);
+}
+
+.glass-card h2 {
+  margin-top: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+/* ========== INPUTS ========== */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-main);
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(92, 103, 242, 0.15);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* ========== BUTTON ========== */
+button {
+  width: 100%;
+  background: var(--primary);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 15px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(92, 103, 242, 0.4);
+}
+
+/* ========== RESULT SECTION ========== */
+.result-container {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border-color);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.result-container h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+  color: var(--text-muted);
+}
+
+/* PROFESSIONAL OUTPUT STYLE */
+pre {
+  font-family: 'Merriweather', serif;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+  background: rgba(255,255,255,0.04);
+  padding: 30px;
+  border-radius: 15px;
+  color: #e6e6f0;
+  white-space: pre-wrap;
+  max-height: 350px;
+  overflow-y: auto;
+}
+
+/* Fade animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="/" class="logo">
+    <div class="logo-icon">📈</div>
+    MarketAI
+  </a>
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/campaign">Campaign</a>
+    <a href="/pitch" class="active">Pitch</a>
+    <a href="/lead">Lead Score</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1 class="hero-top">Intelligent</h1>
+  <h1 class="hero-middle">Sales & Marketing</h1>
+  <h1 class="hero-bottom">Suite</h1>
+</section>
+
+<div class="container">
+  <div class="glass-card">
+    <h2>Pitch Generator</h2>
+    <p class="subtitle">Craft persuasive messaging for any persona.</p>
+
+    <form method="POST">
+      <input type="text" name="product" placeholder="Product or Service Name" required />
+      <textarea name="customer" placeholder="Describe your target customer persona..."></textarea>
+      <button type="submit">Generate Pitch →</button>
+    </form>
+
+    {% if result %}
+    <div class="result-container">
+      <h3>GENERATED PITCH</h3>
+      <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+</body>
+</html>
