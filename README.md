@@ -113,8 +113,6 @@ User Input → Flask Route → GROQ API → Parsed Response → UI + Database
 |----------------|------------------------------------|
 | `GROQ_API_KEY` | Your GROQ API key (required)       |
 
-> ⚠️ Never commit your `.env` file. Add it to `.gitignore`.
-
 ---
 
 ## License
